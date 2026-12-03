@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,top=.91in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,hyperref}
+\definecolor{link}{HTML}{16435B}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={A full-dimensional circle semigroup from binary zero runs},
+  pdfauthor={Jacob Branch, with OpenAI Codex}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .05em minus .03em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\suppb}{\operatorname{supp}_2}
+\newcommand{\zeros}{0^\infty}
+\newcommand{\halfopen}{[0,1)}
+\newcommand{\para}[1]{\textbf{#1.}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A full-dimensional circle semigroup\\[2pt] from binary zero runs\par}
+\vspace{5pt}
+{\large Jacob Branch}\\
+With OpenAI Codex\\[2pt]
+2 December 2026
+\end{center}
+
+\begin{abstract}\noindent
+We give an explicit sum-stable set of Hausdorff dimension one on the circle
+that misses \(1/3\). It is a countable union of compact doubling-invariant
+sets. In each piece one can erase any binary ones or prepend zeros.
+The existence of a proper full-dimensional semigroup with invariant pieces
+already follows from Furstenberg and Lindenstrauss--Meiri--Peres.
+We give a direct construction with bounds on zero runs and carries, and
+derive another example from Kwietniak's spacing shift.
+The construction answers the general proposal in Han Yu's first arXiv
+version. In the second version a free binary digit forces every closed
+piece containing a positive point to fill the circle.
+\end{abstract}
+
+\section{The set and the two questions}
+Write \(\T=\R/\mathbb Z\), with its usual quotient metric, and \(T(x)=2x\bmod 1\).
+We use the representative in \(\halfopen\), with digits numbered from 1.
+Dyadic rationals use the expansion ending in zeros. Write
+\(\suppb(x)=\{i\ge1:x_i=1\}\).
+A \emph{zero-filled delay and erasure} takes \(x\) to any \(y\) with
+\(\suppb(y)\subseteq D+\suppb(x)\), for an integer \(D\ge0\).
+At \(D=0\) this means that any selection of ones may be erased.
+All sums of sets below use ordinary addition modulo one.
+
+\begin{theorem}\label{thm:main}
+There are nested compact sets \(F_n\subset\T\), \(n\ge0\), with
+\(T(F_n)=F_n\). Each \(F_n\) is closed under zero-filled delays and erasures.
+For \(E=\bigcup_{n\ge0}F_n\),
+\[
+ F_i+F_j\subseteq F_{\max(i,j)+1},\qquad
+ 0\in E,\quad E+E=E,\quad \tfrac13\notin E,\quad \dimH E=1 .
+\]
+In this construction \(\dimH F_L\ge L/(L+2)\) for every integer \(L\ge1\).
+\end{theorem}
+
+Yu's February 2018 version asks whether every proper sum-stable countable
+union of closed doubling-invariant sets has dimension below one.
+This is an unnumbered proposal in \S7. A countable union of closed sets
+is called an \(F_\sigma\) set. The existence assertion needed to answer
+that proposal follows directly from the 1999 paper of Lindenstrauss,
+Meiri and Peres, as explained in \S\ref{sec:earlier}.
+Yu's April 2018 version adds a condition on the digits of each piece.
+Section~\ref{sec:yu} keeps its printed indices. \cite{y1,y2,lmp}
+
+\newpage
+\section{Zero runs survive a carry}\label{sec:pieces}
+For a binary sequence \(u\), let \(\pi(u)=\sum_{i\ge1}u_i2^{-i}\bmod 1\).
+For each \(f:\{1,2,\ldots\}\to\N\), put \(u\) in \(X_f\) if, whenever
+\(u_s=1\), every \(h\ge1\) admits a \(t\) such that
+\[
+ s\le t\le s+f(h),\qquad u_t=u_{t+1}=\cdots=u_{t+h-1}=0.
+\]
+A test at fixed \(s,h\) reads finitely many digits. Thus \(X_f\) is closed
+in the compact space of binary sequences. A left shift, a prefix of zeros
+and any erasures preserve the rule. Prepending one zero provides a
+preimage under the left shift, so doubling maps \(\pi(X_f)\) onto itself.
+
+A run of \(h\) zeros starts within \(w_f(h)=h+f(h)\) places of
+\emph{any} position \(s\). Either the first \(h\) digits there are zero,
+or one of them is a one and starts the defining test. In particular every
+string in \(X_f\) has arbitrarily late zeros. Its coding is its canonical
+expansion, including at dyadic points. The real digit sum is continuous
+and strictly below one on \(X_f\), so the representatives also form a
+compact subset of \(\halfopen\) in the real metric. Erasures and delays
+of a point of \(\pi(X_f)\) can be performed on the string itself.
+
+\para{A common run}
+If \(u,v\in X_f\), a simultaneous run of \(h\) zeros starts within
+\[
+ B_f(h)= w_f\big(w_f(h)+h\big)+w_f(h)
+\]
+places of any \(s\). Find \(w_f(h)+h\) consecutive zeros in \(v\).
+From the start of that run a run of \(h\) zeros in \(u\) begins within
+\(w_f(h)\) places. It fits entirely within the run in \(v\).
+
+\para{The arithmetic step}
+Suppose the inputs have \(h+2\) simultaneous zeros starting at \(t\).
+At each position \(j=t,\ldots,t+h-1\) both tails beginning there
+start with three zeros. Thus the fractional parts of
+\(2^{j-1}\pi(u)\) and \(2^{j-1}\pi(v)\) are at most \(1/8\).
+They add to at most \(1/4\). The \(j\)-th digit of
+\(\pi(u)+\pi(v)\) is therefore zero. This estimate includes a carry
+from every digit to the right and any wrap around the circle.
+
+\para{The levels}
+Set \(F_n=\pi(X_{f_n})\), where
+\begin{align*}
+ f_0(h)&=2^{h+1}(h+3),\\[-2pt]
+ f_{n+1}(h)&=\max\big\{ f_n(h),\ B_{f_n}(h+2),\ 2^{h+1}(h+n+4)\big\}.
+\end{align*}
+These functions increase with \(n\), so the compact pieces are nested.
+For inputs at levels \(i,j\), take \(n=\max(i,j)\). From every position
+the canonical sum has an \(h\)-zero run within \(B_{f_n}(h+2)\) places.
+This gives \(F_i+F_j\subseteq F_{n+1}\). The zero string gives
+\(0\in E\), hence \(E+E=E\). Finally \(1/3=.010101\ldots_2\) has no two
+consecutive zeros. It misses every piece.
+
+\newpage
+\section{Counting the free digits}\label{sec:dim}
+Fix \(L\ge1\). Write down \(L\) free binary digits in each block.
+After block \(j\), starting with \(j=1\), insert \(1+v_2(j)\) zeros.
+Here \(v_2(j)\) counts the factors of two in \(j\).
+The padding lengths after the first eight blocks are
+\[
+ 1,\ 2,\ 1,\ 3,\ 1,\ 2,\ 1,\ 4 .
+\]
+Let \(C_L\) be the set of values obtained by choosing the free bits.
+The positions of the padding are the same for all these values.
+
+\para{Membership}
+Start at a one. Among its block and the next \(2^h-1\) blocks there is
+a block with index divisible by \(2^h\). Its padding supplies at least
+\(h\) zeros. Before the first such index, each intervening padding
+has length at most \(h\). From the one, the wait to the start of the
+required padding is at most \(2^h(L+h)+L\).
+This is below \(2^{h+1}(h+L+3)\le f_L(h)\), by the level recursion.
+Hence \(C_L\subseteq F_L\).
+
+\para{Dimension}
+The number of positions used by the first \(j\) blocks and their padding is
+\[
+ (L+1)j+\sum_{i=1}^j v_2(i)
+ =(L+1)j+\sum_{r\ge1}\left\lfloor j/2^r\right\rfloor\le(L+2)j .
+\]
+Assign each free bit its two values independently with equal probability.
+The resulting measure on \(C_L\) has no atoms. The first \(m\) positions
+contain at least \(L\lfloor m/(L+2)\rfloor\) free bits, so each interval
+specified by \(m\) bits has mass at most \(2^{-L\lfloor m/(L+2)\rfloor}\).
+
+For an interval \(I\) with \(2^{-m-1}<|I|\le2^{-m}\), at most two such
+intervals meet its interior in positive length. Writing \(s=L/(L+2)\)
+gives \(\mu(I)\le 2^{1+L+s}|I|^s\). A cover of \(C_L\) therefore
+has \(\sum |I|^s\) bounded below by a positive constant.
+Thus \(\dimH C_L\ge s\) in the real line. The quotient to \(\T\) preserves
+distances on each half of \([0,1]\), so it gives the same dimension there.
+As \(L\to\infty\), these lower bounds tend to one. The ambient circle
+has dimension one, which finishes the proof of Theorem~\ref{thm:main}.
+
+\para{One point as a test}
+For a compact binary shift \(X\) closed under erasing ones and under the
+left shift, put \(A=\pi(X)\). Write \(mA\) for the sum of \(m\) copies.
+Then \(1/3\) belongs to some \(mA\) exactly when some finite sum is
+the whole circle. To see this, suppose some \(u\in X\) has a one in
+every block of \(H\) positions. Assign each desired output one at position
+\(i\) to a shift \(r<H\) with \(u_{i+r}=1\). Erase the unused ones in
+those \(H\) shifts. Their sum is the desired number, with no carries.
+Otherwise every \(u\) contains \(0^h\) for every \(h\). The cylinders
+specifying an occurrence form an open cover of \(X\). A finite subcover
+bounds its waiting time uniformly. Applying this to each shifted string
+gives \(X\subset X_f\) for one \(f\). The common-run and carry bounds of
+\S\ref{sec:pieces} then give arbitrarily long zeros in every fixed-order
+sum, excluding \(1/3\).
+
+\newpage
+\section{What follows from earlier constructions}\label{sec:earlier}
+\para{The February proposal}
+A minimal set is a nonempty closed invariant set containing no smaller
+nonempty closed invariant set. Lindenstrauss, Meiri and Peres cite Furstenberg's Theorem III.2 and
+Proposition IV.1 for a positive-dimensional minimal compact
+doubling-invariant \(K\subset\T\) whose every finite sum \(mK\) has
+Lebesgue measure zero. Their Corollary 1.2, applied repeatedly to this
+same \(K\), gives \(\dimH(mK)\to1\).
+Consequently \(\{0\}\cup\bigcup_{m\ge1}mK\) is null, sum-stable,
+full-dimensional and a countable union of compact invariant sets.
+This supplies the counterexample to v1 directly. Moreover \(K\)
+cannot be a seed for the hereditary construction by simply allowing
+erasures. Minimality and positive dimension imply \(0\notin K\).
+Compactness separates all its forward orbits from zero. Ones thus
+occur with bounded gaps, and the preceding test gives the whole circle
+after erasure, shifts and finite sums. \cite[Cor.~1.2 and p.~877]{lmp}, \cite{fur}
+
+\para{A hereditary seed}
+Kwietniak constructed a positive-entropy proximal binary spacing shift
+\(X\), using a result of K\v{r}\'{\i}\v{z}. Membership in a spacing shift
+restricts distances between ones. Erasing ones and prepending zeros both
+preserve \(X\). Here proximality means that \(\zeros\) is the only
+minimal point. In the finite product \(X^m\) every minimal subset
+projects onto a minimal subset in each coordinate. Hence each tuple has
+the zero tuple in its forward orbit closure, even after any specified
+starting time. The map taking the sum of the \(m\) binary values commutes
+with doubling. Its image \(mA\), \(A=\pi(X)\), misses \(1/3\) because
+the orbit \(\{1/3,2/3\}\) cannot approach zero. Every string in \(X\)
+has arbitrarily late zeros, so binary coding conjugates the shift on \(X\)
+to doubling on \(A\). The entropy--dimension formula for a closed
+doubling-invariant subset gives \(\dimH A=h_{\rm top}(X)/\log 2>0\).
+Corollary 1.2 gives \(\dimH(mA)\to1\).
+\cite[Thm.~25]{kwi}, \cite[p.~873]{lmp}
+
+\para{Erasure after arithmetic addition}
+Here is the additional digit argument for this deduction. For given
+inputs \(x_1,\ldots,x_m\in A\), take \(R\) with \(m2^{-R}<1\).
+The product observation gives arbitrarily large \(k\) with \(R\)
+simultaneous zeros just after digit \(k\). Thus
+\(\sum_i\{2^k x_i\}<1\) and
+\[
+ \left\lfloor 2^k\sum_i x_i\right\rfloor=\sum_i\lfloor 2^k x_i\rfloor .
+\]
+Carrying the first \(k\) input digits gives the exact first \(k\) digits
+of the canonical sum, even if the sum is dyadic. Pair equal binary weights,
+replacing each pair by one weight twice as large. Each final weight
+uses disjoint original bits. Discard integer weights, and keep just
+the original bits beneath the desired fractional ones.
+Each retained input is an erasure in \(X\). Prepending \(D\) zeros
+to each retained input divides their real sum by \(2^D\).
+Let the good cuts \(k\) tend to infinity. Compactness of \(mA\) gives
+the desired delayed erasure in \(mA\). Since \(0\in A\) and \(T(A)=A\),
+the sets \(mA\) are nested and doubling maps each onto itself.
+In particular \(F_n=2^n A\),
+where \(2^n\) is the \emph{number of summands}, gives another family
+with the qualitative conclusions of Theorem~\ref{thm:main}.
+The direct proof in \S\S\ref{sec:pieces}--\ref{sec:dim} supplies the
+specified waiting times and dimension bounds without an entropy theorem.
+
+\newpage
+\section{The one-based rule in the April version}\label{sec:yu}
+In v2, Conjecture 1.3 asks if a full-dimensional binary Erd\H os
+semigroup fills \(\T\). Definition 3.1 prescribes closed forward-invariant
+pieces, a containing piece for each pairwise sum, and a binary-subsequence
+rule inside each piece. The preceding definition starts at digit 1.
+For some \(N>0\), it requires \(y_{i+N}=1\Rightarrow x_i=1\) for
+\(i\ge1\), and \(y_j=0\) for \(1\le j\le N-1\). Equivalently,
+\[
+ \suppb(y)\subseteq\{N\}\cup\big(N+\suppb(x)\big).
+\]
+The digit at \(N\) is free. \cite[pp.~2, 4--5]{y2}
+
+\begin{proposition}\label{prop:v2}
+Suppose a closed piece \(F\subseteq\T\) contains a representative
+\(0<x<1\) and contains every permitted positive output of each of its
+positive inputs under the preceding rule. Then \(F=\T\).
+\end{proposition}
+
+\begin{proof}
+Use \(N=1\). Both \(x/2\) and \((1+x)/2\) are positive, and each
+has the digits of \(x\) following its first digit. At a dyadic input
+both expansions still end in zeros. Iterating gives all the points
+\[
+ \frac{k+x}{2^n},\qquad 0\le k<2^n .
+\]
+There is one in every interval \([k2^{-n},(k+1)2^{-n})\).
+They form a dense subset of the circle as \(n\) varies. Closedness
+gives the conclusion.
+\end{proof}
+
+Full Hausdorff dimension guarantees a nonzero point in the union.
+The piece containing it fills the circle, proving the implication in
+Conjecture 1.3 for the literal v2 formula. If the rule includes zero,
+erasing to zero and then prepending either bit repeatedly fills any
+nonempty closed piece. With strictly positive inputs and outputs, the singleton
+\(\{0\}\) also satisfies the rule.
+
+\para{A check on the motivating piece}
+Yu's Lemma 4.2 uses a piece \(F_3\) whose one positions contain no
+three-term arithmetic progression with positive step. The positive
+dyadic \(3/4=.11000\ldots_2\) lies in this piece. Prepending one gives
+\(7/8=.11100\ldots_2\), with the progression \(1,2,3\). This witnesses
+failure in that piece. Both points belong to the larger union of
+progression-avoiding pieces. That union contains \(3/4\) and excludes
+\(1/3\), whose even positions contain arbitrarily long progressions.
+By Proposition~\ref{prop:v2} it admits no decomposition into closed
+pieces obeying the literal rule. Under a zero-filled delay, translation
+preserves progressions and erasing positions cannot create one. \cite[\S\S1,4]{y2}
+
+Yu also states condition (3$'$), closure under \(x\mapsto x/2\) on
+\(\halfopen\), as sufficient for Proposition 3.2 and Theorem 3.6.
+Our example obeys (3$'$) by taking \(D=1\). The numbered conjecture
+uses condition (3). These edition comparisons concern the two arXiv
+texts. The digit indices in the 2019 journal edition remain unverified
+here. \cite[p.~6]{y2}, \cite{journal}
+
+\newpage
+\section*{Sources and formal scope}
+Erd\H os and Volkmann constructed additive subgroups of \(\R\) of
+prescribed dimension \(0<\alpha<1\) using a factorial-base expansion.
+Their theorem concerns subgroups. The doubling condition here applies
+to each compact piece. Schmeling and Shmerkin prescribed the dimensions
+of iterated real sumsets of a compact set \(A\). For instance a sequence
+of dimensions strictly below one and tending to one gives a null union
+of full dimension. Their result has no requirement that the compact
+pieces be doubling-invariant. \cite[Satz~1]{ev}, \cite[Thm.~1]{ss}
+
+The accompanying Lean files verify the explicit family, its common-run
+carry estimate and dimension, the one-third finite-sum test, and the
+literal v2 implication with strictly positive inputs and outputs. They
+also verify the nonempty-piece statement when zero is allowed, and
+the halving specialization. For the dimension lower bound the formal
+proof constructs a H\"older map from the padded set onto \([0,1]\).
+Section~\ref{sec:dim} gives a direct measure proof of the same bound.
+The deductions from earlier works in \S\ref{sec:earlier} and the comparison
+with Yu's motivating piece are written arguments.
+Proof sources and replay instructions accompany this note at
+\href{https://github.com/oakplank/binary-circle-semigroups}{github.com/oakplank/binary-circle-semigroups}.
+
+Jacob Branch directed this project. OpenAI Codex developed the
+construction, proofs and Lean formalization, checked the sources,
+and drafted the exposition.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{.28em}
+\bibitem{ev} P. Erd\H os and B. Volkmann, Additive Gruppen mit vorgegebener
+Hausdorffscher Dimension, \emph{J. reine angew. Math.} \textbf{221}
+(1966), 203--208. \href{https://www.renyi.hu/~p_erdos/1966-02.pdf}{Original paper}.
+
+\bibitem{fur} H. Furstenberg, Disjointness in ergodic theory, minimal
+sets, and a problem in Diophantine approximation, \emph{Math. Systems
+Theory} \textbf{1} (1967), 1--49.
+\href{https://doi.org/10.1007/BF01692494}{doi:10.1007/BF01692494}.
+
+\bibitem{kwi} D. Kwietniak, Topological entropy and distributional
+chaos in hereditary shifts with applications to spacing shifts and beta
+shifts, \emph{Discrete Contin. Dyn. Syst.} \textbf{33} (2013), 2451--2467.
+\href{https://arxiv.org/abs/1111.0190}{arXiv:1111.0190}.
+
+\bibitem{lmp} E. Lindenstrauss, D. Meiri and Y. Peres, Entropy of
+convolutions on the circle, \emph{Ann. of Math.} (2) \textbf{149}
+(1999), 871--904.
+\href{https://arxiv.org/pdf/math/9905213}{arXiv:math/9905213}.
+
+\bibitem{ss} J. Schmeling and P. Shmerkin, On the dimension of iterated
+sumsets, in \emph{Recent Developments in Fractals and Related Fields}
+(2010), 55--72.
+\href{https://arxiv.org/abs/0906.1537}{arXiv:0906.1537}.
+
+\bibitem{y1} H. Yu, A fractal point of view towards Szemer\'edi's
+theorem, 12 February 2018.
+\href{https://arxiv.org/pdf/1802.04137v1}{arXiv:1802.04137v1}.
+
+\bibitem{y2} H. Yu, Erd\H os semi-groups, arithmetic progressions and
+Szemer\'edi's theorem, 23 April 2018.
+\href{https://arxiv.org/pdf/1802.04137v2}{arXiv:1802.04137v2}.
+
+\bibitem{journal} H. Yu, Erd\H os semi-groups, arithmetic progressions,
+and Szemer\'edi's theorem, \emph{Real Anal. Exchange} \textbf{44}
+(2019), 101--118.
+\href{https://doi.org/10.14321/realanalexch.44.1.0101}{Journal record}.
+\end{thebibliography}
+\end{document}
